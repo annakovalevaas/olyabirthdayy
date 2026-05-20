@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Ядрёный розовый */
+            --main-pink: #ff007f;
+            --bg-dark: #0f0507;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--white);
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* ГЛАВНЫЙ ЭКРАН */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .bg-media {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            filter: brightness(0.4);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 10vw, 5rem);
+            margin: 0;
+            text-transform: uppercase;
+            font-weight: 900;
+            position: relative;
+        }
+
+        h1 span {
+            color: var(--main-pink);
+            display: block;
+            text-shadow: 0 0 20px rgba(255, 0, 127, 0.5);
+        }
+
+        /* БЛОКИ С ВИДЕО (МОМЕНТЫ) */
+        .moment-section {
+            padding: 0;
+        }
+
+        .video-block {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            border-bottom: 3px solid var(--main-pink);
+        }
+
+        .moment-caption {
+            background: rgba(15, 5, 7, 0.85);
+            padding: 30px;
+            margin: 0 0 50px 50px;
+            border-left: 5px solid var(--main-pink);
+            max-width: 500px;
+            z-index: 2;
+        }
+
+        .moment-caption h2 {
+            margin: 0 0 10px 0;
+            color: var(--main-pink);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* ПОДАРОК */
+        .gift-area {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-dark);
+            padding: 40px 20px;
+        }
+
+        .gift-box {
+            border: 2px solid var(--main-pink);
+            padding: 60px 40px;
+            text-align: center;
+            width: 100%;
+            max-width: 700px; /* Ограничение ширины самого блока, чтобы текст не расплывался */
+            background: #160a0d;
+            box-shadow: 0 0 40px rgba(255, 0, 127, 0.1);
+            box-sizing: border-box; /* Чтобы паддинги не ломали ширину */
+        }
+
+        /* Кнопка */
+        .btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 20px 45px;
+            background-color: var(--main-pink);
+            color: white;
+            text-decoration: none;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: 0.3s;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 0, 127, 0.6);
+            background-color: #ff3399;
+        }
+
+        /* БЛОК ДЛЯ ДВУХ БОЛЬШИХ СЕРТИФИКАТОВ */
+        .certificates-container {
+            display: none; /* Скрыто до нажатия кнопки */
+            margin-top: 40px;
+
+            /* Новые настройки для больших фото в столбик */
+            flex-direction: column;
+            align-items: center;
+            gap: 30px; /* Пробел между фотографиями */
+            width: 100%;
+
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .certificates-container img {
+            /* Теперь картинки занимают 100% ширины родительского блока gift-box (минус паддинги) */
+            width: 100%;
+            height: auto; /* Сохраняем пропорции */
+
+            border-radius: 10px;
+            border: 3px solid var(--main-pink); /* Сделал рамку чуть жирнее для стиля */
+            box-shadow: 0 5px 25px rgba(255, 0, 127, 0.5);
+            object-fit: contain;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            font-size: 0.8rem;
+            opacity: 0.6;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .moment-caption { margin: 0 20px 50px 20px; }
+            h1 { font-size: 3rem; }
+            .gift-box { padding: 40px 20px; } /* Уменьшаем паддинги на мобильных */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <img src="olya.jpg" alt="Оля" class="bg-media">
+
+        <div style="text-transform: uppercase; letter-spacing: 4px; font-weight: 300;">Наш лучший тренер</div>
+        <h1>Happy Birthday, <span>Olya!</span></h1>
+        <a href="#start" class="btn" style="margin-top: 30px; font-size: 0.8rem; padding: 15px 30px; text-decoration: none;">Смотреть моменты</a>
+    </div>
+
+    <div id="start"></div>
+
+    <div class="moment-section">
+
+        <div class="video-block">
+            <video autoplay muted loop playsinline class="bg-media">
+                <source src="video1.mp4" type="video/mp4">
+            </video>
+            <div class="moment-caption">
+                <h2>Our Moments</h2>
+                <p>Спасибо за то, что веришь в нас больше, чем мы сами в себя. Ты — сердце нашей команды.</p>
+            </div>
+        </div>
+
+        <div class="video-block">
+            <video autoplay muted loop playsinline class="bg-media">
+                <source src="video2.mp4" type="video/mp4">
+            </video>
+            <div class="moment-caption">
+                <h2>Лучшая в деле</h2>
+                <p>Спасибо за твой бесконечный вклад, терпение и ту любовь к танцу, которую ты нам привила.</p>
+            </div>
+        </div>
+
+        <div class="video-block">
+            <video autoplay muted loop playsinline class="bg-media">
+                <source src="video3.mp4" type="video/mp4">
+            </video>
+            <div class="moment-caption">
+                <h2>Просто спасибо</h2>
+                <p>Мы ценим каждый час в зале и каждую нашу общую победу. Дальше — только больше и круче!</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="gift-area" id="gift">
+        <div class="gift-box">
+            <h2 style="font-size: 2.5rem; text-transform: uppercase; color: var(--main-pink); margin-bottom: 20px;">А сейчас к подарку...</h2>
+            <p style="font-size: 1.2rem; line-height: 1.8;">
+                Мы подготовили для тебя поездку в <strong>River Camp</strong>. Это будет день чистого адреналина, отдыха от всех нас и полной перезагрузки. Ты это заслужила на все 100%.
+            </p>
+
+            <button class="btn" onclick="openGift()">Посмотреть подарок</button>
+
+            <div id="giftCerts" class="certificates-container">
+                <img src="sert1.JPG" alt="Сертификат часть 1">
+
+                <img src="sert2.JPG" alt="Сертификат часть 2">
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        С ЛЮБОВЬЮ, ТВОЯ КОМАНДА ❤️ 2026
+    </footer>
+
+    <script>
+        function openGift() {
+            var certsBlock = document.getElementById("giftCerts");
+            // Устанавливаем display в flex, чтобы сработали стили контейнера
+            certsBlock.style.display = "flex";
+
+            // Плавно скроллим к началу появившихся сертификатов
+            setTimeout(function() {
+                certsBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 200);
+        }
+    </script>
+
+</body>
+</html>
